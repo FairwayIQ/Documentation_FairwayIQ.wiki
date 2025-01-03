@@ -15,7 +15,7 @@ The following steps have been implemented locally on a test environment:
   - Socket.IO server set up.
   - Admin dashboard for Socket.IO added for monitoring and debugging.
 
-example code:
+code:
 ```js 
 
 // Required modules
@@ -110,7 +110,8 @@ adminApp.listen(ADMIN_PORT, () => {
 1. **Redis Data Generator Script**:
    - A JavaScript script that generates and writes records to Redis.
    - The number of records is configurable.
-   
+code:
+  
 ```js
 
 const { createClient } = require('redis');
