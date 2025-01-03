@@ -9,7 +9,7 @@ High latency observed in the communication between Socket.IO and Redis. The goal
 The following steps have been implemented locally on a test environment:
 
 ### Environment Setup
-- **OS**: Ubuntu Server (hosted on a home server).
+- **OS**: Ubuntu Server (hosted on a local server).
 - **Redis**: Installed and running in a Docker container.
 - **Socket.IO**:
   - Socket.IO server set up.
