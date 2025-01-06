@@ -1,4 +1,4 @@
-# Troubleshooting
+
 
 ## Issue: Socket.IO and Redis Latency Investigation
 
