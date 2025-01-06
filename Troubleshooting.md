@@ -119,7 +119,7 @@ const { createClient } = require('redis');
 const redisClient = createClient({ url: 'redis://localhost:6379' });
 const REDIS_CHANNEL = 'channel_name';
 
-// Функція для відправлення повідомлень
+
 const sendMessages = async (count) => {
   await redisClient.connect();
   for (let i = 1; i <= count; i++) {
@@ -130,7 +130,7 @@ const sendMessages = async (count) => {
   await redisClient.disconnect();
 };
 
-// Вкажи кількість повідомлень тут
+
 sendMessages(10);
 ```
 
