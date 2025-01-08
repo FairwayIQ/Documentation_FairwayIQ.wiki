@@ -1,3 +1,4 @@
+
 ## Overview of the Infrastructure
 - **Description**: Brief overview of the infrastructure and its core components.
 - **Current Structure**: Visual representation and description of current integrations (e.g., diagrams).
@@ -72,6 +73,11 @@ Below is the initial list of services identified in the infrastructure. Each ser
 - `/ecs/fargate/pgatour-prod-admin_ui`: Admin UI for PGA tour.
 - `/ecs/fargate/pgatour-prod-api`: API for PGA tour.
 - `/ecs/fargate/pgatour-prod-customer_ui`: Customer UI for PGA tour.
+- `/aws/codebuild/kafka-manager`: Builds and manages Kafka clusters.
+- `/aws/codebuild/tag-msgs-processor-quarkus`: Builds Quarkus-based tag message processor.
+- `/aws/ecs/containerinsights/kafka/performance`: Monitors Kafka performance metrics.
+- `/aws/fairwayiq-stage-msk-v6`: FairwayIQ Managed Streaming for Kafka version 6.
+- `/aws/lambda/beacon-monitor-event-processor-prod`: Processes beacon monitor events in production.
 
 This list will be expanded and enriched as more services are identified and their roles clarified.
 
