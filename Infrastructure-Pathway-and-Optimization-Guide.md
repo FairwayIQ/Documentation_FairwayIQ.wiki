@@ -9,7 +9,7 @@
   - Detailed explanation of the request flow from the tablet to Redis and beyond.
   - Logs, metrics, and specifications for each step.
 
-## Services Overview
+## CloudWatch Log Groups Overview
 Below is the initial list of services identified in the infrastructure. Each service will be detailed with its role and purpose in the system as we progress:
 
 - `ecs/fairwayiq-stage-calamp-kinesis-to-kafka`: Transfers data from Calamp to Kafka.
