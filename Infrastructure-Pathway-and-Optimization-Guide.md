@@ -92,6 +92,53 @@ Below is an audit log of specific services and functions analyzed for their stat
   2. Confirm with the team whether this function is required or if it can be deprecated.
   3. If not needed, consider deleting it to maintain a clean and efficient infrastructure.
 
+### `/aws/lambda/message-proxy-prod-comcast`
+- **Current Status**: Function is actively invoked and processing requests.
+- **Logs**:
+  - Successfully processes events and publishes records to appropriate streams.
+  - Example of processed events includes tag messages and heartbeat signals.
+  - No significant errors observed in the provided logs.
+- **API Gateway Integration**:
+  - Linked to API Gateway endpoint `/comcast` for handling POST requests.
+  - Handles data from client devices and validates it using included modules (e.g., `messageParser`, `validator`, `awsIot`).
+- **Metrics**:
+  - High invocation rate with stable performance.
+  - Minimal errors and optimized execution duration.
+- **Recommendations**:
+  1. Verify if this function directly receives requests from tablets.
+  2. Confirm if processed data is sent to Redis, as assumed.
+  3. Continue monitoring logs and metrics for optimization opportunities.
+  4. Collaborate with the development team to clarify the role of this function and its dependencies.
+Below is an audit log of specific services and functions analyzed for their status and relevance:
+
+### `/aws/lambda/fiq-prod-lambda-event_logger`
+- **Current Status**: Function is not actively invoked, as there are no incoming events from its EventBridge trigger.
+- **Trigger Details**: EventBridge rule `fiq-prod-evrule-ecs_events` is enabled but does not receive relevant `ECS Task State Change` events.
+- **Recommendations**:
+  1. Verify if the ECS cluster `arn:aws:ecs:us-west-2:...:cluster/prod` still generates task state change events.
+  2. Confirm with the team whether this function is required or if it can be deprecated.
+  3. If not needed, consider deleting it to maintain a clean and efficient infrastructure.
+
+### `/aws/lambda/message-proxy-prod-comcast`
+- **Current Status**: Function is actively invoked and processing requests.
+- **Logs**:
+  - Successfully processes events and publishes records to appropriate streams.
+  - Example of processed events includes tag messages and heartbeat signals.
+  - No significant errors observed in the provided logs.
+- **Recommendations**:
+  1. Continue monitoring for any anomalies or bottlenecks.
+  2. Document detailed behavior and ensure sufficient error handling mechanisms are in place.
+  3. Review memory and duration usage to optimize performance if necessary.
+Below is an audit log of specific services and functions analyzed for their status and relevance:
+
+### `/aws/lambda/fiq-prod-lambda-event_logger`
+- **Current Status**: Function is not actively invoked, as there are no incoming events from its EventBridge trigger.
+- **Trigger Details**: EventBridge rule `fiq-prod-evrule-ecs_events` is enabled but does not receive relevant `ECS Task State Change` events.
+- **Recommendations**:
+  1. Verify if the ECS cluster `arn:aws:ecs:us-west-2:...:cluster/prod` still generates task state change events.
+  2. Confirm with the team whether this function is required or if it can be deprecated.
+  3. If not needed, consider deleting it to maintain a clean and efficient infrastructure.
+
 ## Discovered Issues and Optimizations
 - **Issues**:
   - Problems or bottlenecks identified during the investigation.
