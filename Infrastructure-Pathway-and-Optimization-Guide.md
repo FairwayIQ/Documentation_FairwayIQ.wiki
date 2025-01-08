@@ -1,4 +1,3 @@
-
 ## Overview of the Infrastructure
 - **Description**: Brief overview of the infrastructure and its core components.
 - **Current Structure**: Visual representation and description of current integrations (e.g., diagrams).
@@ -8,11 +7,73 @@
   - Detailed explanation of the request flow from the tablet to Redis and beyond.
   - Logs, metrics, and specifications for each step.
 
-## Services
-- **Service Details**:
-  - Description of each service (e.g., Kafka, Kinesis, Redis, Lambda).
-  - Role in the process.
-  - Current status (active/inactive).
+## Services Overview
+Below is the initial list of services identified in the infrastructure. Each service will be detailed with its role and purpose in the system as we progress:
+
+- `ecs/fairwayiq-stage-calamp-kinesis-to-kafka`: Transfers data from Calamp to Kafka.
+- `ecs/fairwayiq-stage-kinesis-to-kafka`: Handles data movement from Kinesis to Kafka.
+- `ecs/fairwayiq-stage-time-travel-snapshot-processor`: Processes time travel snapshots.
+- `ecs/fiq-calamp-kinesis-to-kafka`: Another Calamp to Kafka processor.
+- `ecs/fiq-dwell-processor`: Processes dwell-related events.
+- `ecs/fiq-kafka-connect-server`: Manages Kafka Connect server.
+- `ecs/fiq-kinesis-to-kafka`: Transfers data from Kinesis to Kafka.
+- `ecs/fiq-live-updates-processor`: Handles live updates.
+- `ecs/fiq-pace-processor`: Processes pace-related data.
+- `ecs/fiq-restricted-area-tracking-processor`: Tracks restricted area data.
+- `ecs/fiq-sms-processor`: Processes SMS-related events.
+- `ecs/fiq-sync-config-processor`: Manages sync configurations.
+- `ecs/fiq-tag-message-processor`: Processes tag messages.
+- `ecs/fiq-tile38`: Manages Tile38 geospatial data.
+- `ecs/fiq-tile38-processor`: Processes Tile38 geospatial events.
+- `gateway-status-api`: API Gateway for incoming requests.
+- `kafka-api`: Manages Kafka API operations.
+- `kafka-tasks`: Manages Kafka-related tasks.
+- `sns/us-west-2/444474011957/app/APNS/FairwayIQ_iPhone_Production`: Push notifications for iPhone production.
+- `sns/us-west-2/444474011957/app/APNS/FairwayIQ_iPhone_Production/Failure`: Handles failures in iPhone production push notifications.
+- `socketio-kafka`: Manages communication between Socket.IO and Kafka.
+- `ecs/fargate/pgatour-prod-event_listener`: Handles event listening for PGA tour.
+- `ecs/fargate/pgatour-prod-heartbeat`: Manages heartbeat signals.
+- `ecs/fargate/pgatour-prod-maintenance_ui`: Provides UI for maintenance operations.
+- `ecs/fargate/pgatour-prod-msg_proc_bunyan`: Processes messages using Bunyan logger.
+- `ecs/fargate/pgatour-prod-msg_proc_stdout`: Processes and logs messages to stdout.
+- `ecs/fargate/pgatour-prod-ping`: Handles ping-related requests.
+- `ecs/fargate/pgatour-prod-rules`: Manages PGA tour rules.
+- `ecs/fargate/pgatour-prod-socketio`: Handles Socket.IO for PGA tour.
+- `ecs/fargate/pgatour-prod-tasks`: Manages tasks for PGA tour.
+- `ecs/kafka-burrow`: Kafka monitoring tool (Burrow).
+- `ecs/kafka-burrow-dashboard`: Dashboard for Kafka Burrow.
+- `ecs/kafka-kinesis-to-kafka`: Transfers data from Kinesis to Kafka.
+- `ecs/kafka-manager`: Manages Kafka clusters.
+- `ecs/ms-tile38-processor`: Processes Tile38 data streams.
+- `ecs/tile38`: Manages geospatial data with Tile38.
+- `AWSLogs`: General AWS logging service.
+- `FiqTaskDefinitionsStack-ATestContainerLogGroup`: Test container log group.
+- `RDSOSMetrics`: Monitors RDS metrics.
+- `canbus-event-processor`: Processes CAN bus events.
+- `/aws/lambda/fiq-prod-lambda-event_logger`: Logs events for production Lambda.
+- `/aws/lambda/message-proxy-prod-comcast`: Proxy for Comcast message processing.
+- `/aws/lambda/pgatour-prod-lambda-comcast_uplink`: Handles Comcast uplink for PGA tour.
+- `/aws/lambda/pgatour-prod-lambda-event_logger`: Logs PGA tour events.
+- `/aws/lambda/sendDeployNotification`: Sends deployment notifications.
+- `/aws/lambda/stage-full-send-api-lambda8B5974B5`: Handles full API stage sends.
+- `/aws/lambda/testDynamoDbStream`: Test for DynamoDB streams.
+- `/aws/rds/instance/fiq-kafka/postgresql`: PostgreSQL instance for Kafka.
+- `/aws/rds/instance/fiqupgtest-green-dwsywn/postgresql`: PostgreSQL test instance.
+- `/aws/rds/instance/fiqupgtest-green-gjj67d/postgresql`: Another test PostgreSQL instance.
+- `/aws/rds/instance/fiqupgtest-green-gjj67d/upgrade`: Upgrade logs for PostgreSQL.
+- `/aws/rds/instance/fiqupgtest-green-rtmmsz/postgresql`: PostgreSQL test instance (rtmmsz).
+- `/aws/rds/instance/fiqupgtest-green-rtmmsz/upgrade`: Upgrade logs for rtmmsz PostgreSQL.
+- `/aws/rds/instance/fiqupgtest-old1/postgresql`: Old PostgreSQL test instance.
+- `/aws/rds/instance/fiqupgtest/postgresql`: General test PostgreSQL instance.
+- `/aws/rds/proxy/fiq-kafka-proxy`: RDS proxy for Kafka.
+- `/aws/sagemaker/Endpoints/Mowing-patterns`: Manages mowing patterns.
+- `/aws/sagemaker/TrainingJobs`: Manages SageMaker training jobs.
+- `/ecs/calamp-tag-msg`: Processes Calamp tag messages.
+- `/ecs/fargate/pgatour-prod-admin_ui`: Admin UI for PGA tour.
+- `/ecs/fargate/pgatour-prod-api`: API for PGA tour.
+- `/ecs/fargate/pgatour-prod-customer_ui`: Customer UI for PGA tour.
+
+This list will be expanded and enriched as more services are identified and their roles clarified.
 
 ## Discovered Issues and Optimizations
 - **Issues**:
