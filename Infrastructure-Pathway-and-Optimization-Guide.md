@@ -52,15 +52,6 @@ Below is the initial list of services identified in the infrastructure. Each ser
 - `FiqTaskDefinitionsStack-ATestContainerLogGroup`: Test container log group.
 - `RDSOSMetrics`: Monitors RDS metrics.
 - `canbus-event-processor`: Processes CAN bus events.
-
-- `/aws/lambda/fiq-prod-lambda-event_logger`: Logs events for production Lambda.
-  - **Current Status**: Function is not actively invoked, as there are no incoming events from its EventBridge trigger.
-  - **Trigger Details**: EventBridge rule `fiq-prod-evrule-ecs_events` is enabled but does not receive relevant `ECS Task State Change` events.
-  - **Recommendations**:
-    1. Verify if the ECS cluster `arn:aws:ecs:us-west-2:...:cluster/prod` still generates task state change events.
-    2. Confirm with the team whether this function is required or if it can be deprecated.
-    3. If not needed, consider deleting it to maintain a clean and efficient infrastructure.
-    
 - `/aws/lambda/message-proxy-prod-comcast`: Proxy for Comcast message processing.
 - `/aws/lambda/pgatour-prod-lambda-comcast_uplink`: Handles Comcast uplink for PGA tour.
 - `/aws/lambda/pgatour-prod-lambda-event_logger`: Logs PGA tour events.
@@ -89,6 +80,17 @@ Below is the initial list of services identified in the infrastructure. Each ser
 - `/aws/lambda/beacon-monitor-event-processor-prod`: Processes beacon monitor events in production.
 
 This list will be expanded and enriched as more services are identified and their roles clarified.
+
+## Audit of Services and Functions
+Below is an audit log of specific services and functions analyzed for their status and relevance:
+
+### `/aws/lambda/fiq-prod-lambda-event_logger`
+- **Current Status**: Function is not actively invoked, as there are no incoming events from its EventBridge trigger.
+- **Trigger Details**: EventBridge rule `fiq-prod-evrule-ecs_events` is enabled but does not receive relevant `ECS Task State Change` events.
+- **Recommendations**:
+  1. Verify if the ECS cluster `arn:aws:ecs:us-west-2:...:cluster/prod` still generates task state change events.
+  2. Confirm with the team whether this function is required or if it can be deprecated.
+  3. If not needed, consider deleting it to maintain a clean and efficient infrastructure.
 
 ## Discovered Issues and Optimizations
 - **Issues**:
