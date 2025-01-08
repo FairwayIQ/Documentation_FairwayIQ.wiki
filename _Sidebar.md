@@ -4,7 +4,7 @@
 
 [Infrastructure Overview](Infrastructure-Overview)
 
-[Infrastructure Pathway and Optimization Guide]
+[Infrastructure Pathway and Optimization Guide](Infrastructure-Pathway-and-Optimization-Guide)
 
 [Services](Services)
 
