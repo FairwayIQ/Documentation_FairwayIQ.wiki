@@ -1,9 +1,10 @@
+# Infrastructure Overview
 
 ## Purpose
 The infrastructure of ProjectName is designed to handle high-performance tasks using AWS services and microservice architecture.
 
 ## Architecture Diagram
-![ArchitectureOveral (1)](https://github.com/user-attachments/assets/2dc8dc98-9cbd-4cda-98ba-e2d9187f26ea)
+(Add the diagram here or link to it)
 
 ## Key Components
 
@@ -20,6 +21,22 @@ The infrastructure of ProjectName is designed to handle high-performance tasks u
 - **API Gateway**: Creates and manages APIs for handling client requests.
 - **GuardDuty**: Ensures security monitoring for the infrastructure.
 - **Route 53**: Manages DNS configurations for the project.
+
+## Technology Stack
+
+### Frontend
+- **Frameworks:** Angular, AngularJS  
+- **UI Library:** MaterialDesign  
+- **Maps:** Mapbox  
+- **Real-Time Communication:** Socket.IO  
+- **State Management:** Redux (RxJS)
+
+### Backend
+- **Programming Language:** Java  
+- **Framework:** Spring  
+- **Stream Processing:** Kafka Streams  
+- **Database:** Postgres DB, PostGIS  
+- **Infrastructure:** AWS (full details in AWS Services section)
 
 ## Service Interactions
 The architecture leverages interconnected AWS services to deliver high performance and reliability. Key interactions include:
