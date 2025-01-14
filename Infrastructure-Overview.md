@@ -4,7 +4,7 @@
 The infrastructure of ProjectName is designed to handle high-performance tasks using AWS services and microservice architecture.
 
 ## Architecture Diagram
-[https://github.com/FairwayIQ/Documentation_FairwayIQ/issues/1#issue-2786929926]
+![ArchitectureOveral (1)](https://github.com/user-attachments/assets/2dc8dc98-9cbd-4cda-98ba-e2d9187f26ea)
 
 ## Key Components
 
