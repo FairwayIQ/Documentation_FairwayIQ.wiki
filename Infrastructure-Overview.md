@@ -3,7 +3,7 @@
 The infrastructure of ProjectName is designed to handle high-performance tasks using AWS services and microservice architecture.
 
 ## Architecture Diagram
-(Add the diagram here or link to it)
+(![ArchitectureOveral (1)](https://github.com/user-attachments/assets/2dc8dc98-9cbd-4cda-98ba-e2d9187f26ea))
 
 ## Key Components
 
