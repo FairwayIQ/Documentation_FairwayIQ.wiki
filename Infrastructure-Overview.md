@@ -1,4 +1,4 @@
-# Infrastructure Overview
+
 
 ## Purpose
 The infrastructure of ProjectName is designed to handle high-performance tasks using AWS services and microservice architecture.
