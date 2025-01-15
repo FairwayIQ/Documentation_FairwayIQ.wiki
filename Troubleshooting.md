@@ -25,7 +25,6 @@ The following steps have been implemented locally on a test environment:
 code:
 ```js 
 
-// Required modules
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -33,85 +32,66 @@ const { createClient } = require('redis');
 const { createAdapter } = require('@socket.io/redis-adapter');
 const { instrument } = require('@socket.io/admin-ui');
 
-// Create Express application for the Socket.IO server
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:3030"], // Allow Admin UI origin
+    origin: ["http://localhost:3030", "http://192.168.1.159:3030"], // Admin UI allowed origins
     methods: ["GET", "POST"],
     credentials: true,
   },
-  transports: ["websocket"] // Enforce WebSocket transport
 });
 
-// Redis setup
 const pubClient = createClient({ url: 'redis://localhost:6379' });
 const subClient = pubClient.duplicate();
+const REDIS_CHANNEL = 'channel_name';
 
 (async () => {
   await pubClient.connect();
   await subClient.connect();
-  io.adapter(createAdapter(pubClient, subClient));
-  console.log('Redis Adapter connected');
+  console.log('Redis connected');
 
-  // Subscribe to Redis channel
-  const REDIS_CHANNEL = 'channel_name';
   await subClient.subscribe(REDIS_CHANNEL, (message) => {
-    const receivedTime = Date.now(); // Timestamp for received message
-    console.log(`Received from Redis: ${message}`);
-
-    // Emit the message to all clients with delay information
     try {
       const parsedMessage = JSON.parse(message);
-      const delay = receivedTime - parsedMessage.timestamp;
-      console.log(`Delay: ${delay}ms`);
-      io.emit('message', { id: 'Redis', text: parsedMessage.text, delay });
-    } catch (err) {
-      console.error('Error parsing message from Redis:', err);
+      console.log(`Received from Redis:`, parsedMessage);
+      io.emit('message', parsedMessage); // Broadcast message
+    } catch (error) {
+      console.error('Error parsing message from Redis:', error.message);
     }
   });
 })();
 
-// Handle Socket.IO connections
 io.on('connection', (socket) => {
-  console.log(`User connected: ${socket.id}`);
+  console.log(`Client connected: ${socket.id}`);
 
-  // Handle messages from clients
   socket.on('message', (data) => {
-    console.log(`Message from ${socket.id}: ${data}`);
-    const timestamp = Date.now();
-    pubClient.publish('channel_name', JSON.stringify({ text: data, timestamp })); // Publish message to Redis
+    console.log(`Message received from ${socket.id}:`, data);
+    const message = { text: data, timestamp: Date.now() };
+    pubClient.publish(REDIS_CHANNEL, JSON.stringify(message)); // Publish message as JSON
+    io.emit('message', message); // Broadcast the message
   });
 
   socket.on('disconnect', () => {
-    console.log(`User disconnected: ${socket.id}`);
+    console.log(`Client disconnected: ${socket.id}`);
   });
 });
 
-// Integrate Admin UI
 instrument(io, {
-  auth: false, // Disable authentication for simplicity
-  mode: 'development', // Enable development mode
+  auth: false, // Disable authentication
+  mode: 'development', // Development mode for Admin UI
 });
 
-// Start the Socket.IO server
-const SOCKET_PORT = 9000;
-server.listen(SOCKET_PORT, () => {
-  console.log(`Socket.IO server is running on http://localhost:${SOCKET_PORT}`);
+app.use(express.static(__dirname + '/public'));
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/index.html');
 });
 
-// Create a separate Express application for Admin UI
-const adminApp = express();
-
-// Serve the static Admin UI content
-adminApp.use(express.static('./node_modules/@socket.io/admin-ui/ui/dist'));
-
-// Start the Admin UI server
-const ADMIN_PORT = 3030;
-adminApp.listen(ADMIN_PORT, () => {
-  console.log(`Admin UI is running on http://localhost:${ADMIN_PORT}`);
+const PORT = 9000;
+server.listen(PORT, () => {
+  console.log(`Socket.IO server running on http://192.168.1.159:${PORT}`);
 });
+
 ```
 ### Tools and Scripts
 1. **Redis Data Generator Script**:
