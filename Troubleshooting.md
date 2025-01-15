@@ -114,7 +114,62 @@ const sendMessages = async (count) => {
 sendMessages(10000);
 
 ```
+### Metrics microservice
+```js
+// Import required modules
+const io = require("socket.io-client");
+const express = require("express");
 
+// Connect to the Socket.IO server
+const socket = io("http://localhost:9000");
+
+// Store delay metrics
+let delays = [];
+let totalDelay = 0;
+
+// Function to calculate metrics
+function calculateMetrics() {
+  if (delays.length === 0) {
+    return { avgDelay: 0, minDelay: 0, maxDelay: 0 };
+  }
+  const minDelay = Math.min(...delays);
+  const maxDelay = Math.max(...delays);
+  const avgDelay = totalDelay / delays.length;
+  return { avgDelay, minDelay, maxDelay };
+}
+
+// Listen for messages from the server
+socket.on("new_message", (data) => {
+  const receivedTime = Date.now();
+  const delay = receivedTime - data.timestamp;
+
+  // Update metrics
+  delays.push(delay);
+  totalDelay += delay;
+
+  // Keep the delays array size manageable
+  if (delays.length > 1000) {
+    totalDelay -= delays.shift(); // Remove the oldest delay
+  }
+
+  console.log(`Message received: ${data.text}, Delay: ${delay}ms`);
+});
+
+// HTTP server for exporting metrics
+const app = express();
+
+app.get("/metrics", (req, res) => {
+  const { avgDelay, minDelay, maxDelay } = calculateMetrics();
+  res.json({ avgDelay, minDelay, maxDelay });
+});
+
+// Start the HTTP server
+const PORT = 4000;
+app.listen(PORT, () => {
+  console.log(`Metrics server is running on http://localhost:${PORT}/metrics`);
+});
+
+```
 
 ### Tools and Scripts
 1. **Redis Data Generator Script**:
