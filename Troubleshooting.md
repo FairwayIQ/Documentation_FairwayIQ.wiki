@@ -93,6 +93,29 @@ server.listen(PORT, () => {
 });
 
 ```
+### Socket.io admin-ui
+```js
+const { createClient } = require('redis');
+
+const redisClient = createClient({ url: 'redis://localhost:6379' });
+const REDIS_CHANNEL = 'channel_name';
+
+const sendMessages = async (count) => {
+  await redisClient.connect();
+  for (let i = 1; i <= count; i++) {
+    const message = JSON.stringify({ text: `Test message ${i}`, timestamp: Date.now() }); // Ensure valid JSON
+    await redisClient.publish(REDIS_CHANNEL, message);
+    console.log(`Sent: ${message}`);
+  }
+  await redisClient.disconnect();
+};
+
+// Send 10,000 messages
+sendMessages(10000);
+
+```
+
+
 ### Tools and Scripts
 1. **Redis Data Generator Script**:
    - A JavaScript script that generates and writes records to Redis.
@@ -100,25 +123,24 @@ server.listen(PORT, () => {
 code:
   
 ```js
-
 const { createClient } = require('redis');
 
 const redisClient = createClient({ url: 'redis://localhost:6379' });
 const REDIS_CHANNEL = 'channel_name';
 
-
 const sendMessages = async (count) => {
   await redisClient.connect();
   for (let i = 1; i <= count; i++) {
-    const message = `Test message ${i}`;
+    const message = JSON.stringify({ text: `Test message ${i}`, timestamp: Date.now() }); // Ensure valid JSON
     await redisClient.publish(REDIS_CHANNEL, message);
     console.log(`Sent: ${message}`);
   }
   await redisClient.disconnect();
 };
 
+// Send 10,000 messages
+sendMessages(10000);
 
-sendMessages(10);
 ```
 
 2. **Timestamp Functionality (In Progress)**:
