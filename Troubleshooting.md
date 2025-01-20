@@ -218,6 +218,10 @@ sendMessages(10000);
 2. **Data Generator Script**:
    - Script created to write configurable amounts of data to Redis.
 
+3. **Redis Update**:
+   - Redis version updated from **7.0.1** to **7.1.0** to leverage performance improvements and bug fixes.
+   - Node type changed from a micro instance to **cache.t2.small** to address memory limitations, which resolved the latency issue.
+
 ## Next Steps
 1. Update the Redis generator script to include timestamps.
 2. Implement latency calculation on the Socket.IO server.
