@@ -1,4 +1,4 @@
-# Socket.IO and Redis Latency Investigation
+
 
 ## Problem Statement
 High latency observed in the communication between Socket.IO and Redis. The goal is to identify the source of the delay and optimize the overall performance.
