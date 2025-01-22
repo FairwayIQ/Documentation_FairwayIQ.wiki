@@ -29,9 +29,3 @@
 - Monitoring post-upgrade is critical to ensure no unexpected issues arise.
 
 ---
-
-### **3. Оновлення Sidebar**
-1. У Sidebar додай посилання на нову сторінку "Оновлення":
-   ```markdown
-   ## Updates
-   - [Redis Upgrade: From 7.0.7 to 7.1.0](Redis-Upgrade-7.0.7-to-7.1.0)
