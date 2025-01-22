@@ -1,4 +1,4 @@
-# Redis Upgrade: From 7.0.7 to 7.1.0
+Redis Upgrade: From 7.0.7 to 7.1.0
 
 ## Reason for Upgrade
 - The current version (7.0.7) had performance limitations under high loads.
