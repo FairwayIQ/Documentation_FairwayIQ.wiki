@@ -16,7 +16,7 @@
 
 - [Socket.IO and Redis Latency Investigation](Socket-IO-Redis-Latency-Investigation)
   - [Test Environment Setup](Test-Environment-Setup)
-
+- [Update dokcer image fairwayiq-prod-tasks-ecrv_217](Update dokcer image fairwayiq-prod-tasks-ecrv_217
 
 
 ## Updates
