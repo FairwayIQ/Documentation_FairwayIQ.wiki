@@ -7,6 +7,8 @@ This is a blank project for CDK development with TypeScript.
 
 * deploy sdk stack to create instance with configured network for further openvpn docker deployment:
 
+repo: https://github.com/FairwayIQ/open_vpn
+
 `cdk synt`
 `cdk deploy`
 
