@@ -20,5 +20,5 @@
 
 ## Updates
    - [Redis Upgrade: From 7.0.7 to 7.1.0](Redis-Upgrade-7.0.7-to-7.1.0)
-
+## ECR
    - [Update dokcer image fairwayiq-prod-tasks-ecrv-217](Update dokcer image fairwayiq-prod-tasks-ecrv-217)
