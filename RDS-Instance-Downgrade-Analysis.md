@@ -1,4 +1,4 @@
-<html><head></head><body><p>**<strong>RDS Instance Downgrade Analysis</strong># **</p>
+<html><head></head><body><p>**<strong>RDS Instance Downgrade Analysis</strong>**</p>
 <h2><strong>Overview</strong></h2>
 <p>This document outlines the analysis and cost optimization plan for our RDS instance downgrade in the staging environment. The goal is to reduce infrastructure costs while maintaining optimal performance.</p>
 <h2><strong>Current Setup</strong></h2>
