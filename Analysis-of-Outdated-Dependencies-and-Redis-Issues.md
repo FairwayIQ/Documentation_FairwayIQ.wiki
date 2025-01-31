@@ -11,6 +11,10 @@
 - Searched for `KEYS` in the repository – no results. It is suspected that the command might be executed via third-party libraries or an external service.
 - Conducted a container security audit, identifying **25 critical vulnerabilities**, particularly in `curl`.
 - Verified the usage of `javamelody-core`, but the version is not explicitly mentioned in `build.gradle`, suggesting it may be outdated.
+- Identified additional outdated dependencies:
+  - `spring-boot-starter-web`
+  - `com.auth0:auth0-spring-security-api:1.0.0-rc.3`
+  - `org.apache.commons:commons-collections4:4.3`
 
 ## Action Plan
 1. **Updating Dependencies**
@@ -18,6 +22,9 @@
    - Check if `jedis` can be replaced with **Lettuce** for better asynchronous support.
    - Upgrade `net.bull.javamelody:javamelody-core` to the latest stable version.
    - Update `curl` within the container.
+   - Upgrade `spring-boot-starter-web` to the latest stable version.
+   - Update `com.auth0:auth0-spring-security-api` to a secure and maintained version.
+   - Upgrade `org.apache.commons:commons-collections4` to the latest stable version.
 
 2. **Investigating KEYS Usage**
    - Enable **detailed query logging** in Redis to identify the source of KEYS queries.
