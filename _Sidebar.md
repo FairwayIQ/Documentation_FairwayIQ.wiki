@@ -16,12 +16,13 @@
 
 ## Troubleshooting
 
-- [Redis Issues and Optimization Analysis]
-- [Redis Key TTL Analysis & Optimization]
+
 
 - [Socket.IO and Redis Latency Investigation](Socket-IO-Redis-Latency-Investigation)
-  - [Test Environment Setup]
+  - [Test Environment Setup](Test Environment Setup])
 
+- [[Redis Issues and Optimization Analysis]]
+- [[Redis Key TTL Analysis & Optimization]]
 
 
 ## Updates
