@@ -1,46 +1,65 @@
-# Redis Key TTL Analysis & Optimization
+# Analysis of Redis Key Expiration and Cleanup
 
-## Issue: Persistent Memory Growth & Lack of Expirations
+## Issues
+1. **Keys without TTL** – Many Redis keys lack expiration times, causing uncontrolled memory growth.
+2. **Manual Cleanup Required** – Developers have not implemented TTL management, requiring an external solution.
+3. **Monitoring Impact** – Redis metrics indicate constant memory increase with no automatic cleanup.
 
-### Findings:
-1. **Long TTL Values**: Most Redis keys have extremely high TTL values (~31389193 seconds), leading to persistent memory usage without natural expiration.
-2. **High Key Count**: `db0:keys=161881,expires=161880,avg_ttl=31252079704`
-3. **Cache Eviction Policies Already Configured**: 
-   - `allkeys-lru` is enabled.
-   - `lazyfree-lazy-eviction` is active.
+## Completed Analysis
+- Queried Redis using `redis-cli` to check TTL values for random session keys.
+- Found keys with extremely high TTL values (e.g., 31,520,797 seconds).
+- Checked total keys and expiration status using `INFO keyspace`:
+  - **db0: 161,881 keys, 161,880 with expiration**
+  - **db1: 16 keys, none with expiration**
+- Confirmed `allkeys-lru` and `lazyfree-lazy-eviction` are enabled, but not resolving the issue.
 
-### Key Samples Checked:
-- `spring:session:sessions:97950fb6-0534-42a9-8a1b-d15d64cebc77`
-- `spring:session:sessions:expires:bc0deea4-58ea-4202-b90f-6af87e45dc1c`
-- `spring:session:sessions:expires:00d48c33-7075-4f80-bd2e-7e9dfa4681f3`
+## Implemented Temporary Solution
+A Lambda function has been created to manually enforce TTL on session keys. The function runs daily and ensures that all session keys expire after **24 hours**.
 
-## Temporary Solution Implemented
-Since the backend does not currently set TTLs for session keys, a **manual approach** has been taken:
+### Lambda Function Code
+```python
+import redis
+import os
 
-### Manual Redis Command to Set TTL:
-```shell
-EVAL "for _,k in ipairs(redis.call('keys', 'spring:session:sessions:*')) do redis.call('expire', k, 86400) end" 0
+def lambda_handler(event, context):
+    # Redis connection details
+    redis_host = os.getenv("REDIS_HOST")
+    redis_port = int(os.getenv("REDIS_PORT", 6379))
+    client = redis.StrictRedis(host=redis_host, port=redis_port, decode_responses=True)
+    
+    # Fetch all session keys
+    keys = client.keys("spring:session:sessions:*")
+    
+    # Set TTL for each key to 24 hours (86400 seconds)
+    for key in keys:
+        client.expire(key, 86400)
+        
+    return {"message": "TTL applied to {} keys".format(len(keys))}
 ```
-- This sets TTL to **24 hours (86400s)** for all session keys.
-- It was manually executed, and results will be monitored over the next day.
 
-### Next Steps:
-✅ **Monitor Key Expiry**:
-   - Check `INFO keyspace` tomorrow to confirm key expiration.
-   - If successful, TTL should decrease, and expired keys should be removed.
+## Deployment Steps
+1. **Set Up AWS Lambda**
+   - Create a Lambda function with Python runtime.
+   - Add environment variables:
+     - `REDIS_HOST` → Redis endpoint.
+     - `REDIS_PORT` → Redis port (default: 6379).
+2. **Attach VPC and Security Groups**
+   - Ensure Lambda has access to the Redis cluster.
+3. **Schedule Execution**
+   - Use AWS EventBridge (CloudWatch Events) to trigger the function once a day.
 
-✅ **Automate via AWS Lambda (if needed)**:
-   - If backend cannot be updated, create an AWS Lambda function to periodically run the TTL script.
-   - Schedule it to execute once per day.
+## Next Steps
+1. **Verify Effectiveness**
+   - Monitor Redis metrics (`INFO keyspace`) to check if keys are expiring as expected.
+   - Ensure memory usage trends downward after 24 hours.
+2. **Backend Fix Proposal**
+   - Developers should implement TTL when storing session keys to eliminate manual intervention.
+   - If backend changes are made, Lambda can be removed.
 
-✅ **Backend Fix (Preferred Solution)**:
-   - Dev team should implement TTL handling at session creation.
-   - Ensure Redis session stores enforce automatic expiration.
+## Expected Outcomes
+- **Short-term**: Redis memory usage stabilizes with daily cleanup.
+- **Long-term**: Developers implement proper TTL management, making Lambda unnecessary.
 
-## Expected Outcome
-- **Memory usage reduction** as old session keys expire.
-- **Smoother Redis performance** with automated key cleanup.
-- **Avoidance of persistent cache growth** leading to forced evictions.
-
-This documentation will be updated after further analysis and implementation of a final solution.
+---
+This documentation will be updated based on further monitoring and analysis.
 
