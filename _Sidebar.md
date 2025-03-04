@@ -29,6 +29,7 @@
    - [Redis Upgrade: From 7.0.7 to 7.1.0](Redis-Upgrade-7.0.7-to-7.1.0)
    - [[RDS Instance Downgrade Analysis]]
    - [[Analysis of Outdated Dependencies and Redis Issues]]
+   - [[Socket.IO Update - FAIRWAYiQ_SocketIO_Server]]
 
 
 ## ECR
