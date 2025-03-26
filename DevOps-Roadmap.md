@@ -5,7 +5,12 @@ _Updated: 2025-03-25_
 
 ---
 
-## 📊 Summary Table: Global Tasks & Progress
+👉 Please, feel free to take a look at the full version of the roadmap here: https://github.com/FairwayIQ/Documentation_FairwayIQ/wiki/DevOps-Roadmap-2025  
+*It is continuously updated. All detailed breakdowns are placed at the end of the file for your convenience.*
+
+---
+
+## 📊 Summary Table: Global Tasks & Time Estimates
 
 | Global Task                                      | Description                                                   | Progress | Est. Time Remaining      |
 |--------------------------------------------------|---------------------------------------------------------------|----------|--------------------------|
@@ -14,6 +19,36 @@ _Updated: 2025-03-25_
 | API Timeout Optimization                         | Fine-tune timeouts to ensure stability and performance        | 65%      | ~1.5 months              |
 | Memory Leak Elimination in Socket.IO             | Profiling, fixing memory leaks under load                     | 100%     | ✅ Completed             |
 | Security Hardening & Compliance Implementation   | Audit + hardening IAM, containers, policies, and CI/CD flows  | 0%       | ~2–3 months (planned Q2) |
+
+
+---
+
+📝 Note on Time Estimates
+The time estimates listed above are approximate and subject to change based on team priorities, integration timelines, and potential blockers.
+In some cases, new tasks may arise during audits or post-stress testing analysis.
+Current progress reflects the work done despite delays due to external service integration.
+
+## ⚠️ Post-Stress Testing Expectations
+
+> After completing the planned stress tests, we anticipate the discovery of new areas for optimization:
+- Memory or autoscaling tuning
+- Redis/Kafka/RDS configuration improvements
+- Latency bottlenecks under sustained pressure
+- Additional caching, queuing, retry logic enhancements
+
+---
+
+## 🔄 Long-term Operations & Support Vision
+
+Once the major roadmap is completed:
+
+- 🕐 Estimated DevOps maintenance time: **~5–8 hours/week**
+- Includes:
+  - Regular cost & performance audits
+  - Incident response and log review
+  - CI/CD health checks and updates
+  - Dependency and config maintenance
+  - SLA/SLO observability follow-up
 
 ---
 
@@ -177,21 +212,4 @@ After completing monitoring and CI/CD setup, we will begin building a test clust
 
 ---
 
-### 🔄 Long-term Operations & Support Vision
 
-- 🕐 Estimated DevOps maintenance time: **~5–8 hours/week**
-- Tasks:
-  - Cost & performance audit
-  - Logs & metrics health check
-  - Incident response
-  - CI/CD and dependency maintenance
-  - Infrastructure tweaks
-
----
-
-### ⚠️ Post-Stress Testing Expectations
-
-After load testing, additional improvement areas may emerge:
-- Memory/autoscaling adjustments
-- Redis/Kafka/RDS tuning
-- Caching or retry strategies
