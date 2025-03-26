@@ -58,6 +58,9 @@ Once the major roadmap is completed:
 - Deleted unused backups and reduced snapshot retention period
 - Shutdown unused OpenVPN instances
 - Closed Datadog subscription to reduce billing
+- Jenkins decommissioning plan started (will reduce EC2 usage)
+- **Achieved ~55% reduction in monthly AWS costs**  
+  *(from ~$7.3K in Dec 2024 to ~$3.2K in Mar 2025, based on AWS Cost Explorer data)*
 
 ### 🔜 Pending:
 - EBS snapshot cleanup in **Prod**
