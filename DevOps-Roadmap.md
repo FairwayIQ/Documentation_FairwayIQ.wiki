@@ -15,16 +15,22 @@ _Updated: 2025-03-25_
 | Memory Leak Elimination in Socket.IO             | Profiling, fixing memory leaks under load                     | 100%     | ✅ Completed             |
 | Security Hardening & Compliance Implementation   | Audit + hardening IAM, containers, policies, and CI/CD flows  | 0%       | ~2–3 months (planned Q2) |
 
-🔍 For a detailed breakdown of each task listed in the summary table above, please refer to the corresponding sections throughout the roadmap below.
+##   Short Summary
+
+We’ve already discovered and fixed multiple critical stability and performance issues (e.g., memory leaks in Socket.IO, suboptimal Redis configurations, RDS overprovisioning).  
+To date, we’ve identified and resolved **5+ major issues** and are continuing to address **at least 6 more high-priority areas**.
+
+We’ve also achieved a **~50% AWS cost reduction**, with further cost-saving opportunities underway.  
+In parallel, a long-term plan for monitoring, scalability, and CI/CD robustness is in progress.
+
+  **Note:** Time estimates listed in the table below are **approximate** and may change depending on priorities, external blockers, or integration dependencies.  
+New tasks may arise during ongoing audits and especially after full-scale **load & stress testing** is completed.
+
+  For a detailed breakdown and full roadmap, please refer to the sections below. 
 
 ---
 
-📝 Note on Time Estimates
-The time estimates listed above are approximate and subject to change based on team priorities, integration timelines, and potential blockers.
-In some cases, new tasks may arise during audits or post-stress testing analysis.
-Current progress reflects the work done despite delays due to external service integration.
-
-## ⚠️ Post-Stress Testing Expectations
+##   Post-Stress Testing Expectations
 
 > After completing the planned stress tests, we anticipate the discovery of new areas for optimization:
 - Memory or autoscaling tuning
@@ -34,25 +40,25 @@ Current progress reflects the work done despite delays due to external service i
 
 ---
 
-## 🔄 Long-term Operations & Support Vision
+##   Long-term Operations & Support Vision
 
 Once the major roadmap is completed:
 
-- 🕐 Estimated DevOps maintenance time: **~5–8 hours/week**
+-   Estimated DevOps maintenance time: **~5–8 hours/week**
 - Includes:
-  - Regular cost & performance audits
-  - Incident response and log review
-  - CI/CD health checks and updates
-  - Dependency and config maintenance
-  - SLA/SLO observability follow-up
+  - Regular cost & performance audits
+  - Incident response and log review
+  - CI/CD health checks and updates
+  - Dependency and config maintenance
+  - SLA/SLO observability follow-up
 
 ---
 
-## 1. 🧮 Infrastructure Audit & Cost Optimization
+## 1. Infrastructure Audit & Cost Optimization
 
 **Goal:** Review all cloud infrastructure, identify overprovisioning, and implement cost-saving strategies.
 
-### ✅ Completed:
+###   Completed:
 - EBS snapshot audit in **Stage** environment
 - RDS instance type downgrade (e.g. to `db.m7i.xlarge`)
 - Disabled Multi-AZ standby for RDS (after risk assessment)
@@ -60,10 +66,10 @@ Once the major roadmap is completed:
 - Shutdown unused OpenVPN instances
 - Closed Datadog subscription to reduce billing
 - Jenkins decommissioning plan started (will reduce EC2 usage)
-- **Achieved ~55% reduction in monthly AWS costs**  
-  *(from ~$7.3K in Dec 2024 to ~$3.2K in Mar 2025, based on AWS Cost Explorer data)*
+- **Achieved ~55% reduction in monthly AWS costs**  
+  *(from ~$7.3K in Dec 2024 to ~$3.2K in Mar 2025, based on AWS Cost Explorer data)*
 
-### 🔜 Pending:
+###   Pending:
 - EBS snapshot cleanup in **Prod**
 - Configure Data Lifecycle Manager to create a weekly snapshot and automatically delete previous snapshots
 - Jenkins instance decommission after full CI/CD migration
@@ -81,22 +87,22 @@ Once the major roadmap is completed:
 
 ---
 
-## 2. ⚙️ System Load Readiness & Stress Testing
+## 2.   System Load Readiness & Stress Testing
 
 **Goal:** Prepare infrastructure and services to handle high load by improving resilience, observability, and performance.
 
-### ✅ Completed:
+###   Completed:
 - Set up full observability stack: **Prometheus, Grafana, Redis Exporter, Loki, Promtail**
 - Integrated `socket.io-prometheus-v3` exporter
 - Created dashboards for key services
 - Configured alert thresholds for Redis memory usage
 - Refactored Redis logging and slow log thresholds
 - Upgraded Redis service and applied optimized parameter group
-- Developed `metrics.io` service for real-time latency tracking
+- Developed `[metrics.io](http://metrics.io/)` service for real-time latency tracking
 - Migrated CI/CD from Jenkins → GitHub Actions for Socket.IO
 - Enabled manual approval for production deploys
 
-### 🔄 In Progress:
+###   In Progress:
 - Finalization of dashboards in Grafana (Redis, Socket.IO, RDS, Kafka)
 - Slack alerting integration for high-latency events and Redis metrics
 - Review of Kafka broker configuration and topic partitioning
@@ -116,20 +122,20 @@ Once the major roadmap is completed:
 - Create staging/stress test runbook with expected metrics and response plans
 - Evaluate use of autoscaling for ECS services with CPU/memory thresholds
 - Optimize PostgreSQL RDS instance configuration:
-  - [ ] Analyze slow queries with `pg_stat_statements`
-  - [ ] Add GIST indexes for PostGIS (e.g. `ST_Intersects()` usage)
-  - [ ] Adjust work_mem, shared_buffers, and effective_cache_size
-  - [ ] Ensure query plans are properly cached and reused
-  - [ ] Tune autovacuum settings for large tables
-  - [ ] Confirm use of connection pooling (e.g., PgBouncer)
+  - [ ] Analyze slow queries with `pg_stat_statements`
+  - [ ] Add GIST indexes for PostGIS (e.g. `ST_Intersects()` usage)
+  - [ ] Adjust work_mem, shared_buffers, and effective_cache_size
+  - [ ] Ensure query plans are properly cached and reused
+  - [ ] Tune autovacuum settings for large tables
+  - [ ] Confirm use of connection pooling (e.g., PgBouncer)
 
-### 🧪 Planned Subtask: **Load Testing Cluster with Apache JMeter**
+###  Planned Subtask: **Load Testing Cluster with Apache JMeter**
 
 After completing monitoring and CI/CD setup, we will begin building a test cluster for load testing.
 
 **Purpose:** Simulate high-load scenarios across real system paths (Socket.IO → Redis → Kafka → Kinesis → RDS).
 
-**Tools:** Apache JMeter, Prometheus, Grafana, AWS CloudWatch, custom metrics.io
+**Tools:** Apache JMeter, Prometheus, Grafana, AWS CloudWatch, custom [metrics.io](http://metrics.io/)
 
 **Steps:**
 - [ ] Design test scenarios covering real user flows and message bursts
@@ -150,23 +156,23 @@ After completing monitoring and CI/CD setup, we will begin building a test clust
 
 ---
 
-## 3. ⏱️ API Timeout Optimization
+## 3.   API Timeout Optimization
 
 **Goal:** Stabilize services and avoid request hang-ups by properly configuring timeouts.
 
-### 🔄 In Progress:
-- Developed internal `metrics.io` service to track roundtrip timing
+###   In Progress:
+- Developed internal `[metrics.io](http://metrics.io/)` service to track roundtrip timing
 - Enabled timeout logging in Socket.IO and Redis bridges
 - Evaluating timeouts for AWS API Gateway and backend services
 - Planned implementation of fallback retry logic for failed timeouts
 
 ---
 
-## 4. 🧠 Memory Leak Elimination in Socket.IO
+## 4.  Memory Leak Elimination in Socket.IO
 
 **Goal:** Ensure long-term stability of the real-time messaging layer.
 
-### ✅ Completed:
+###   Completed:
 - Built local test environment with Redis + Socket.IO
 - Identified issues with socket lifecycle in Redis pub/sub
 - Implemented metrics tracking & analyzed heap usage
@@ -174,41 +180,66 @@ After completing monitoring and CI/CD setup, we will begin building a test clust
 
 ---
 
-## 5. 🔐 Security Hardening & Compliance Implementation
+## 5.    Security Hardening & Compliance Implementation
 
 **Goal:** Conduct a full audit of IAM, network policies, container security, and secrets management.
 
-### 🔜 Planned:
+### Planned:
 - IAM permission minimization and policy scanning
 - Secrets rotation schedule via AWS Secrets Manager
 - Container vulnerability scanning via ECR scan or Trivy
 - Define least privilege rules for Redis and Kafka producers
 - Ensure compliance with security standards (CIS Benchmarks, AWS Well-Architected Framework)
 - Integrate automated security scanners into CI/CD pipelines:
-  - [ ] OWASP ZAP (for API security testing)
-  - [ ] DefectDojo (centralized vulnerability management)
+  - [ ] OWASP ZAP (for API security testing)
+  - [ ] DefectDojo (centralized vulnerability management)
 - Enable automated vulnerability detection on pull request via GitHub Actions
 - Configure secure deployment policies with code scanning and image validation
 - Schedule regular audits and compliance checks across environments
 - Scheduled for Q2 after system stabilization
 
----
+---## Documentation Overview
 
-## 🧭 DevOps Goals for the Project
+To ensure clarity, transparency, and future scalability, we’ve created and maintain a detailed **DevOps documentation portal** in the **GitHub Wiki**.
 
+### Key Wiki Sections:
+- **Infrastructure Overview**
+- **Infrastructure Pathway and Optimization Guide**
+- **Services**
+- **CI/CD Processes**
+- **Monitoring and Logging**
+- **OpenVPN**
+- **Troubleshooting**
+  - Socket.IO and Redis Latency Investigation
+  - Redis Issues and Optimization Analysis
+  - Redis Key TTL Analysis & Optimization
+- **Test Environment Setup**
+- **Updates**
+  - Redis Upgrade: From 7.0.7 → 7.1.0
+  - RDS Instance Downgrade Analysis
+  - Socket.IO Update — `FAIRWAYiQ_SocketIO_Server`
+  - Docker Image Updates (ECR)
+- **Database Management**
+  - RDS Postgres Recovery Guide
+- **CI/CD Migration**
+  - Jenkins → GitHub Actions
+- **DevOps Roadmap 2025**
+
+The documentation is regularly updated and serves as a reliable reference point for the current state of the infrastructure, DevOps processes, and completed improvements.  
+It ensures smoother onboarding, quicker debugging, and better visibility for all stakeholders.
+
+##    DevOps Goals for the Project
 **Objective:** Define clear DevOps objectives that, once achieved, will ensure the infrastructure is stable, scalable, observable, and cost-efficient — with minimal manual intervention.
 
-### 🎯 Key Goals:
-- 🚀 **High Availability & Stability**
-- 📈 **Scalability**
-- 🔍 **Observability**
-- 🧪 **Load Testing & Bottleneck Elimination**
-- 🧠 **Optimized Performance**
-- 🔐 **Security & Compliance**
-- 💸 **Cost Efficiency**
-- ⚙️ **Robust CI/CD Pipeline**
-- 📚 **Reliable Documentation**
+### Key Goals:
+-  **High Availability & Stability**
+-  **Scalability**
+- **Observability**
+-  **Load Testing & Bottleneck Elimination**
+-  **Optimized Performance**
+- **Security & Compliance**
+- **Cost Efficiency**
+-  **Robust CI/CD Pipeline**
+-  **Reliable Documentation**
 
 ---
-
-
