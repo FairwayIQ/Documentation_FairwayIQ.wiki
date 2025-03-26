@@ -15,6 +15,7 @@ _Updated: 2025-03-25_
 | Memory Leak Elimination in Socket.IO             | Profiling, fixing memory leaks under load                     | 100%     | ✅ Completed             |
 | Security Hardening & Compliance Implementation   | Audit + hardening IAM, containers, policies, and CI/CD flows  | 0%       | ~2–3 months (planned Q2) |
 
+🔍 For a detailed breakdown of each task listed in the summary table above, please refer to the corresponding sections throughout the roadmap below.
 
 ---
 
