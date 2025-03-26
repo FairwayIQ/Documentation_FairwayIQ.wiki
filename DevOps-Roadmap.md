@@ -5,11 +5,6 @@ _Updated: 2025-03-25_
 
 ---
 
-👉 Please, feel free to take a look at the full version of the roadmap here: https://github.com/FairwayIQ/Documentation_FairwayIQ/wiki/DevOps-Roadmap-2025  
-*It is continuously updated. All detailed breakdowns are placed at the end of the file for your convenience.*
-
----
-
 ## 📊 Summary Table: Global Tasks & Time Estimates
 
 | Global Task                                      | Description                                                   | Progress | Est. Time Remaining      |
