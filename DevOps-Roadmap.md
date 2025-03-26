@@ -7,13 +7,13 @@ _Updated: 2025-03-25_
 
 ## 📊 Summary Table: Global Tasks & Progress
 
-| Global Task                                       | Description                                               | Progress |
-|--------------------------------------------------|-----------------------------------------------------------|----------|
-| Infrastructure Audit & Cost Optimization         | Audit of resources, cost-saving initiatives               | 🔄 70%   |
-| System Load Readiness & Stress Testing           | Preparing infra for heavy load, scaling, stress testing   | 🔄 50%   |
-| API Timeout Optimization                         | Fine-tune timeouts to ensure stability and performance    | 🔄 65%   |
-| Memory Leak Elimination in Socket.IO             | Profiling, fixing memory leaks under load                 | ✅ 100%  |
-| Security Audit (Planned)                         | IAM, network, and system-wide security assessment         | ❌ 0%    |
+| Global Task                                      | Description                                                   | Progress | Est. Time Remaining      |
+|--------------------------------------------------|---------------------------------------------------------------|----------|--------------------------|
+| Infrastructure Audit & Cost Optimization         | Audit of resources, cost-saving initiatives                   | 70%      | ~1.5–2.5 months          |
+| System Load Readiness & Stress Testing           | Preparing infra for heavy load, scaling, stress testing       | 50%      | ~2–4 months              |
+| API Timeout Optimization                         | Fine-tune timeouts to ensure stability and performance        | 65%      | ~1.5 months              |
+| Memory Leak Elimination in Socket.IO             | Profiling, fixing memory leaks under load                     | 100%     | ✅ Completed             |
+| Security Hardening & Compliance Implementation   | Audit + hardening IAM, containers, policies, and CI/CD flows  | 0%       | ~2–3 months (planned Q2) |
 
 ---
 
