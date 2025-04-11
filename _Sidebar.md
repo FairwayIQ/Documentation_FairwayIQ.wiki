@@ -45,3 +45,6 @@
 
 ## DevOps Roadmap 2025
 - [[DevOps Roadmap]]
+
+## Kafka Monitoring Tools & Redpanda
+- [[Redpanda]]
