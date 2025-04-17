@@ -24,11 +24,15 @@ It allows DevOps engineers and backend developers to monitor broker status, mana
 
 ✅ Topics
 
-    (![image](https://github.com/user-attachments/assets/b478547f-ff81-42af-a9c9-0210d0a6fb6b))
+    
+![redpandatopic](https://github.com/user-attachments/assets/ac1deef6-3bff-4391-81ac-c5e09ba5d5b5)
+
 
 ✅ Consumer Groups
 
-    (![image](https://github.com/user-attachments/assets/62fd4d63-580d-4f47-925a-62ea7441cbec))
+ 
+![redpandagroups](https://github.com/user-attachments/assets/d3d15508-815e-4d80-b97c-2055c7c22365)
+
 
 🚀 Deployment Info
 
