@@ -20,7 +20,7 @@ It allows DevOps engineers and backend developers to monitor broker status, mana
 🧩 Interface
 ✅ Cluster Overview
 
-    (![image](https://github.com/user-attachments/assets/3219ec88-dcc3-4de8-b3f0-00aa4f4e3a82))
+![redpanda1](https://github.com/user-attachments/assets/e3c36a28-2c72-4814-b300-cb9f9588d247)
 
 ✅ Topics
 
