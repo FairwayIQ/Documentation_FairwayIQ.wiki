@@ -23,6 +23,7 @@
 
 - [[Redis Issues and Optimization Analysis]]
 - [[Redis Key TTL Analysis & Optimization]]
+- [[Redis ElastiCache Patch Updates – April & May 2025]]
 
 
 ## Updates
